@@ -306,9 +306,10 @@ export function AppShell({
               </div>
               <p>{BUSINESS_DETAILS.address}</p>
               <p>
-                Support: <a href={`mailto:${BUSINESS_DETAILS.supportEmail}`} className="underline hover:text-[#184638]">{BUSINESS_DETAILS.supportEmail}</a>
-                {" · "}
-                Privacy: <a href={`mailto:${BUSINESS_DETAILS.privacyEmail}`} className="underline hover:text-[#184638]">{BUSINESS_DETAILS.privacyEmail}</a>
+                Dev:{" "}
+                <a href={`mailto:${BUSINESS_DETAILS.developerEmail}`} className="underline hover:text-[#184638]">
+                  {BUSINESS_DETAILS.developerEmail}
+                </a>
               </p>
               <p className="text-xs text-[#4A5D56]">
                 PlotPH is a direct land-listing and inquiry platform, not a licensed real estate brokerage under RA 9646.
@@ -323,9 +324,6 @@ export function AppShell({
               </Link>
               <Link href="/cookies" className="hover:text-[#184638] underline underline-offset-4">
                 Cookie Policy
-              </Link>
-              <Link href="/account/privacy" className="hover:text-[#184638] underline underline-offset-4">
-                Data Deletion &amp; Export
               </Link>
             </nav>
           </div>

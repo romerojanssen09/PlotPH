@@ -27,6 +27,7 @@
     "@neondatabase/serverless": "^1.0.0",
     "@turf/turf": "^7.2.0",
     "@vinext/cloudflare": "^1.5.1",
+    "aos": "^2.3.4",
     "drizzle-orm": "^0.45.2",
     "lucide-react": "^0.511.0",
     "mapbox-gl": "^3.12.0",
@@ -43,6 +44,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.1",
     "@tailwindcss/postcss": "^4.1.8",
+    "@types/aos": "^3.0.8",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.2",

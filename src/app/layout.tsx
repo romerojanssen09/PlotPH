@@ -5,6 +5,16 @@ import { getUnreadInquiryCount } from "@/models/inquiry.model";
 import { AppShell } from "@/views/layout/AppShell";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const socialTitle = "PlotPH | Philippine Land Marketplace";
+const socialDescription =
+  "Explore land for sale on an interactive map, see which blocks are available, and talk directly with landowners.";
+const socialImage = {
+  url: "/plotph-social.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Aerial view of farm fields and a road in the Philippines",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,24 +42,15 @@ export const metadata: Metadata = {
     locale: "en_PH",
     url: siteUrl,
     siteName: "PlotPH",
-    title: "PlotPH — Draw, Verify & Negotiate Land Parcels in the Philippines",
-    description:
-      "Interactive map-based land marketplace where landowners draw blocks for sale and buyers select or draw the exact land they want.",
-    images: [
-      {
-        url: "/plotph-mark.svg",
-        width: 512,
-        height: 512,
-        alt: "PlotPH land parcel brand mark",
-      },
-    ],
+    title: socialTitle,
+    description: socialDescription,
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PlotPH — Interactive Land Marketplace",
-    description:
-      "Draw land blocks for sale, measure boundaries in meters, and negotiate directly with landowners.",
-    images: ["/plotph-mark.svg"],
+    title: socialTitle,
+    description: socialDescription,
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
   alternates: {
     canonical: siteUrl,

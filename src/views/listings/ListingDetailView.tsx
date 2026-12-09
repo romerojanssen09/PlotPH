@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as turf from "@turf/turf";
 import type { Feature, Polygon, Position } from "geojson";
-import { Send, Layers, PenTool, X, ZoomIn, PanelRightOpen, Phone } from "lucide-react";
+import { Send, Layers, PenTool, X, ZoomIn, PanelRightOpen, Phone, ChevronDown } from "lucide-react";
 import { DrawMap, type ExistingBlockFeature } from "@/views/map/DrawMap";
 import { closeRing, formatArea, formatPhp } from "@/lib/geometry";
 
@@ -68,6 +68,12 @@ export function ListingDetailView({
   const [selectedBlockIds, setSelectedBlockIds] = useState<string[]>(
     firstAvailableBlock ? [firstAvailableBlock.id] : []
   );
+  const [inspectedBlockId, setInspectedBlockId] = useState(firstAvailableBlock?.id);
+  const inspectedBlock =
+    listing.blocks.find((block) => block.id === inspectedBlockId) ??
+    firstAvailableBlock ??
+    listing.blocks[0];
+  const inspectedBlockSold = inspectedBlock && soldBlockIds.includes(inspectedBlock.id);
   const [customPoints, setCustomPoints] = useState<Position[] | null>(null);
   const [customAreaSqm, setCustomAreaSqm] = useState(0);
   const [drawRestoreKey, setDrawRestoreKey] = useState(0);
@@ -91,6 +97,7 @@ export function ListingDetailView({
       }
       if (Array.isArray(draft.selectedBlockIds)) {
         setSelectedBlockIds(draft.selectedBlockIds);
+        setInspectedBlockId(draft.selectedBlockIds.at(-1));
       }
       if (Array.isArray(draft.customPoints) && draft.customPoints.length >= 3) {
         setCustomPoints(draft.customPoints);
@@ -189,6 +196,7 @@ export function ListingDetailView({
   );
 
   function toggleBlock(blockId: string) {
+    setInspectedBlockId(blockId);
     if (soldBlockIds.includes(blockId)) return;
     setSelectedBlockIds((prev) =>
       prev.includes(blockId) ? prev.filter((id) => id !== blockId) : [...prev, blockId]
@@ -449,50 +457,62 @@ export function ListingDetailView({
               </div>
             ) : null}
 
-            <div className="rounded-xl border border-[#DCD6C8] bg-[#FAF8F4] p-3">
-              <p className="text-xs font-bold text-[#184638]">Available Blocks</p>
-              <ul className="mt-2 divide-y divide-[#DCD6C8]">
-                {listing.blocks.map((b) => {
-                  const isSold = soldBlockIds.includes(b.id);
-                  const checked = !isSold && selectedBlockIds.includes(b.id);
-                  return (
-                    <li
-                      key={b.id}
-                      className={`flex items-center justify-between gap-2 py-2 text-xs ${
-                        isSold ? "opacity-60" : ""
-                      }`}
+            {inspectedBlock ? (
+              <details open className="group/blocks rounded-xl border border-[#DCD6C8] bg-[#FAF8F4]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 text-xs font-bold text-[#184638] [&::-webkit-details-marker]:hidden">
+                  Available Blocks
+                  <span className="flex items-center gap-2 font-medium text-[#4A5D56]">
+                    {selectionMode === "blocks" ? `${selectedBlockIds.length} selected` : `${listing.blocks.length} blocks`}
+                    <ChevronDown className="size-4 group-open/blocks:rotate-180" aria-hidden="true" />
+                  </span>
+                </summary>
+                <div className="space-y-3 px-3 pb-3">
+                  <label className="block space-y-1 text-xs font-semibold text-[#184638]">
+                    <span>Block to view</span>
+                    <select
+                      value={inspectedBlock.id}
+                      onChange={(event) => setInspectedBlockId(event.target.value)}
+                      className="block min-h-11 w-full rounded-lg border border-[#DCD6C8] bg-white px-2.5 text-sm text-[#16221E]"
                     >
-                      <label className={`flex items-center gap-2 ${isSold ? "cursor-not-allowed" : "cursor-pointer"}`}>
-                        {selectionMode === "blocks" ? (
-                          <input
-                            type="checkbox"
-                            disabled={isSold}
-                            checked={checked}
-                            onChange={() => toggleBlock(b.id)}
-                            className="h-3.5 w-3.5 rounded border-[#DCD6C8] accent-[#184638]"
-                          />
-                        ) : null}
-                        <span className={`font-semibold ${isSold ? "line-through text-[#4A5D56]" : "text-[#184638]"}`}>
-                          {b.label}
-                        </span>
-                        {isSold ? (
-                          <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
-                            Sold / Reserved
-                          </span>
-                        ) : (
-                          <span className="rounded bg-[#F1EDE4] px-1.5 py-0.5 text-[10px] font-semibold text-[#4A5D56]">
-                            {b.saleMode === "blocks_only" ? "Block Only" : "Portions"}
-                          </span>
-                        )}
+                      {listing.blocks.map((block) => (
+                        <option key={block.id} value={block.id}>
+                          {block.label}
+                          {soldBlockIds.includes(block.id)
+                            ? " (sold or reserved)"
+                            : selectionMode === "blocks" && selectedBlockIds.includes(block.id)
+                              ? " (selected)"
+                              : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <div className="space-y-2 rounded-lg border border-[#DCD6C8] bg-white p-3 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 tabular-nums">
+                      <span className="text-[#4A5D56]">{formatArea(inspectedBlock.areaSqm, unit)}</span>
+                      <strong className="text-[#16221E]">{formatPhp(inspectedBlock.pricePhp)}</strong>
+                    </div>
+                    <p className="text-[#4A5D56]">
+                      {inspectedBlockSold
+                        ? "Sold or reserved"
+                        : inspectedBlock.saleMode === "blocks_only"
+                          ? "Whole block only"
+                          : "Portions available"}
+                    </p>
+                    {selectionMode === "blocks" && !inspectedBlockSold ? (
+                      <label className="flex min-h-11 cursor-pointer items-center gap-2 border-t border-[#DCD6C8] pt-1 font-semibold text-[#184638]">
+                        <input
+                          type="checkbox"
+                          checked={selectedBlockIds.includes(inspectedBlock.id)}
+                          onChange={() => toggleBlock(inspectedBlock.id)}
+                          className="size-4 accent-[#184638]"
+                        />
+                        Include {inspectedBlock.label} in offer
                       </label>
-                      <span className="tabular-nums text-[#4A5D56]">
-                        {formatArea(b.areaSqm, unit)} · <strong className="text-[#16221E]">{formatPhp(b.pricePhp)}</strong>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                    ) : null}
+                  </div>
+                </div>
+              </details>
+            ) : null}
 
             <div className="space-y-1.5 rounded-xl bg-[#F1EDE4] p-3 text-xs tabular-nums">
               <div className="flex justify-between">

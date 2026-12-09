@@ -4,6 +4,7 @@ export const BUSINESS_DETAILS = {
   address: "Metro Manila, National Capital Region, Philippines",
   supportEmail: "support@plotph.ph",
   privacyEmail: "privacy@plotph.ph",
+  developerEmail: "romerojanssen09@gmail.com",
   dpoTitle: "Data Protection Officer",
   registrationNote: "Configurable pre-launch business details — update in src/lib/legal.ts with SEC/DTI registration before public commercial launch.",
   lastUpdated: "December 9, 2026",

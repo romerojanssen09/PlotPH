@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -11,6 +10,8 @@ import {
 } from "lucide-react";
 import type { PublicListingSummary } from "@/views/listings/ExploreView";
 import { formatArea, formatPhp } from "@/lib/geometry";
+import { LandingMotion } from "./LandingMotion";
+import "./landing.css";
 
 export function LandingView({
   listings,
@@ -20,163 +21,83 @@ export function LandingView({
   isSignedIn: boolean;
 }) {
   const featured = listings.slice(0, 3);
+  const sellHref = isSignedIn ? "/sell" : "/auth?next=/sell";
 
   return (
-    <div className="bg-[#FAF8F4] text-[#16221E]">
-      {/* Hero Section */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#184638]">
-              <img src="/plotph-mark.svg" alt="" className="h-4 w-4 rounded" />
-              <span>Direct Land Marketplace · Philippines</span>
-            </div>
-
-            <h1 className="font-display text-4xl font-bold leading-tight text-[#184638] sm:text-5xl">
-              Draw Your Land Boundaries. Negotiate Directly.
-            </h1>
-
-            <p className="max-w-2xl text-base leading-relaxed text-[#4A5D56] sm:text-lg">
-              PlotPH lets any landowner draw multiple land blocks for sale on one interactive map, verify listings with real photos, and connect directly with buyers through live in-app chat.
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/explore"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#184638] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#12352A]"
-              >
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                Explore Live Map
-              </Link>
-              <Link
-                href={isSignedIn ? "/sell" : "/auth"}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#184638] bg-white px-6 py-3 text-sm font-semibold text-[#184638] hover:bg-[#F1EDE4]"
-              >
-                {isSignedIn ? "Draw & Sell Land" : "Sign In to List or Inquire"}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Visual Parcel Illustration Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-[#DCD6C8] bg-white p-6 shadow-lg">
-              <div className="flex items-center justify-between border-b border-[#DCD6C8] pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-[#184638]" />
-                  <span className="text-xs font-bold text-[#184638]">Interactive Parcel Preview</span>
-                </div>
-                <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[11px] font-bold text-[#166534]">
-                  Admin Verified
-                </span>
-              </div>
-
-              <div className="mt-4 rounded-2xl bg-[#F1EDE4] p-5">
-                <svg
-                  viewBox="0 0 320 200"
-                  role="img"
-                  aria-label="Illustration of a subdivided land parcel with Block A and Block B and meter edge labels"
-                  className="w-full"
-                >
-                  <rect width="320" height="200" rx="12" fill="#E6EFEA" />
-                  <path d="M0 155 Q160 120 320 145" stroke="#CBD5E1" strokeWidth="14" fill="none" />
-                  {/* Block A */}
-                  <polygon
-                    points="55,40 165,30 175,115 65,125"
-                    fill="#E9BB70"
-                    fillOpacity="0.65"
-                    stroke="#184638"
-                    strokeWidth="3"
-                  />
-                  {/* Block B */}
-                  <polygon
-                    points="165,30 265,45 255,120 175,115"
-                    fill="#184638"
-                    fillOpacity="0.22"
-                    stroke="#184638"
-                    strokeWidth="3"
-                  />
-                  {/* Corner dots */}
-                  <circle cx="55" cy="40" r="6" fill="#E9BB70" stroke="#184638" strokeWidth="2.5" />
-                  <circle cx="165" cy="30" r="4.5" fill="#184638" stroke="#FFFFFF" strokeWidth="1.5" />
-                  <circle cx="265" cy="45" r="4.5" fill="#184638" stroke="#FFFFFF" strokeWidth="1.5" />
-                  <circle cx="255" cy="120" r="4.5" fill="#184638" stroke="#FFFFFF" strokeWidth="1.5" />
-                  <circle cx="175" cy="115" r="4.5" fill="#184638" stroke="#FFFFFF" strokeWidth="1.5" />
-                  <circle cx="65" cy="125" r="4.5" fill="#184638" stroke="#FFFFFF" strokeWidth="1.5" />
-                  {/* Labels */}
-                  <text x="112" y="82" textAnchor="middle" fill="#184638" fontSize="13" fontWeight="700">
-                    Block A
-                  </text>
-                  <text x="215" y="82" textAnchor="middle" fill="#184638" fontSize="13" fontWeight="700">
-                    Block B
-                  </text>
-                  <rect x="85" y="18" width="50" height="18" rx="9" fill="#FFFFFF" stroke="#184638" />
-                  <text x="110" y="31" textAnchor="middle" fill="#184638" fontSize="10" fontWeight="700">
-                    42.5 m
-                  </text>
-                </svg>
-              </div>
-
-              <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="rounded-xl bg-[#FAF8F4] p-2.5">
-                  <p className="font-bold text-[#184638]">Meter Labels</p>
-                  <p className="text-[11px] text-[#4A5D56]">Live edge sizes</p>
-                </div>
-                <div className="rounded-xl bg-[#FAF8F4] p-2.5">
-                  <p className="font-bold text-[#184638]">GPS Corners</p>
-                  <p className="text-[11px] text-[#4A5D56]">On-site marking</p>
-                </div>
-                <div className="rounded-xl bg-[#FAF8F4] p-2.5">
-                  <p className="font-bold text-[#184638]">Boundary Check</p>
-                  <p className="text-[11px] text-[#4A5D56]">Prevents overlap</p>
-                </div>
-              </div>
-            </div>
+    <div className="landing bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <LandingMotion />
+      <section className="mx-auto grid max-w-7xl items-center gap-9 px-4 pb-12 pt-10 sm:px-6 lg:grid-cols-[0.9fr_1fr] lg:gap-14 lg:py-20">
+        <div>
+          <p className="mb-4 text-sm font-semibold text-[var(--brand-primary)]">
+            A land marketplace for the Philippines
+          </p>
+          <h1 className="max-w-[15ch] text-balance text-[clamp(2.5rem,5.1vw,4.6rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-[var(--brand-primary)]">
+            Find land. See the boundaries.
+          </h1>
+          <p className="mt-5 max-w-[49ch] text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+            Explore land listings on a map, see which blocks are for sale, and talk directly with the landowner. Selling land? Draw the blocks you want to list.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/explore" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--brand-primary)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--brand-primary-hover)] sm:px-5">
+              <MapPin className="size-4" aria-hidden="true" />
+              Explore the map
+            </Link>
+            <Link href={sellHref} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-white px-4 py-3 text-sm font-semibold text-[var(--brand-primary)] hover:bg-[var(--bg-muted)] sm:px-5">
+              List your land
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
+
+        <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white">
+          <div className="relative aspect-[4/3] overflow-hidden bg-[#324a30]">
+            <img
+              src="/parcel-aerial.webp"
+              srcSet="/parcel-aerial-small.webp 640w, /parcel-aerial.webp 1200w"
+              sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, 100vw"
+              width={1200}
+              height={900}
+              fetchPriority="high"
+              alt="Illustrative aerial view of fields and a farm road with two sample blocks marked"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div className="absolute inset-0" aria-hidden="true">
+              <span className="parcel-block parcel-block-a" />
+              <span className="parcel-block parcel-block-b" />
+              <span className="parcel-label left-[33%] top-[42%]">Block A</span>
+              <span className="parcel-label left-[66%] top-[46%]">Block B</span>
+            </div>
+          </div>
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 text-sm sm:px-5">
+            <span className="inline-flex items-center gap-2 font-bold text-[var(--brand-primary)]">
+              <Layers className="size-4" aria-hidden="true" />
+              Example parcel
+            </span>
+            <span className="text-[var(--text-muted)]">Two blocks on one map</span>
+          </figcaption>
+        </figure>
       </section>
 
-      {/* How It Works */}
-      <section className="border-y border-[#DCD6C8] bg-white py-16">
+      <section aria-labelledby="how-plotph-works" className="border-y border-[var(--border-subtle)] bg-white py-11 sm:py-15">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#855B10]">How PlotPH Works</p>
-            <h2 className="font-display text-3xl font-bold text-[#184638]">
-              Built for Transparent Land Transactions
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <article className="space-y-3 rounded-2xl border border-[#DCD6C8] bg-[#FAF8F4] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#184638] text-white">
-                <Layers className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-[#184638]">1. Draw Block by Block</h3>
-              <p className="text-sm text-[#4A5D56]">
-                Draw multiple lots on one map, drag corners to adjust, see live meter lengths between dots, or mark corners using your device GPS on-site.
-              </p>
-            </article>
-
-            <article className="space-y-3 rounded-2xl border border-[#DCD6C8] bg-[#FAF8F4] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#184638] text-white">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-[#184638]">2. Verified Before Publishing</h3>
-              <p className="text-sm text-[#4A5D56]">
-                Upload multiple property photos and optional verification documents. Administrators review every submission with clear approval or feedback notes.
-              </p>
-            </article>
-
-            <article className="space-y-3 rounded-2xl border border-[#DCD6C8] bg-[#FAF8F4] p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#184638] text-white">
-                <MessageSquare className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-[#184638]">3. Draw Your Offer &amp; Chat Live</h3>
-              <p className="text-sm text-[#4A5D56]">
-                Buyers select blocks or draw the exact portion they want. If a drawing goes outside the landowner&apos;s marks, the system alerts you and lets you clip it cleanly.
-              </p>
-            </article>
-          </div>
+          <h2 id="how-plotph-works" className="text-3xl font-semibold text-[var(--brand-primary)] sm:text-4xl">
+            How PlotPH works
+          </h2>
+          <ol className="mt-5 grid gap-x-8 md:grid-cols-3" data-aos="parcel-rise">
+            {[
+              { icon: Layers, title: "Draw your blocks", copy: "Mark the land you want to sell. Adjust corners on the map and see edge lengths as you draw." },
+              { icon: ShieldCheck, title: "Submit for review", copy: "Add property photos and optional documents. PlotPH reviews the listing before it appears on the map." },
+              { icon: MessageSquare, title: "Make an offer", copy: "Select a block or draw a portion where available, then discuss your offer with the landowner." },
+            ].map(({ icon: Icon, title, copy }, index) => (
+              <li key={title} className="flex items-start gap-3 border-t border-[var(--border-subtle)] py-5 md:flex-col md:gap-4">
+                <Icon className="mt-0.5 size-5 shrink-0 text-[var(--brand-primary)]" aria-hidden="true" />
+                <div>
+                  <h3 className="text-xl font-semibold text-[var(--brand-primary)]">{index + 1}. {title}</h3>
+                  <p className="mt-1.5 max-w-[40ch] leading-relaxed text-[var(--text-muted)]">{copy}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -184,14 +105,13 @@ export function LandingView({
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#855B10]">Verified Parcels</p>
-            <h2 className="font-display text-3xl font-bold text-[#184638]">Recently Approved Land</h2>
+            <h2 className="font-display text-3xl font-bold text-[#184638]">Recently approved listings</h2>
           </div>
           <Link
             href="/explore"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#184638] underline underline-offset-4"
           >
-            Open Full-Screen Map
+            Explore all listings
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -206,14 +126,14 @@ export function LandingView({
               Listings appear here once a landowner submits their drawn blocks and photos and an administrator approves them.
             </p>
             <Link
-              href={isSignedIn ? "/sell" : "/auth"}
+              href={sellHref}
               className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#184638] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#12352A]"
             >
               List Your Land First
             </Link>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-aos="parcel-rise">
             {featured.map((listing) => {
               const totalSqm = listing.blocks.reduce((s, b) => s + b.areaSqm, 0);
               const minPrice = listing.blocks.length > 0 ? Math.min(...listing.blocks.map((b) => b.pricePhp)) : 0;
@@ -225,7 +145,7 @@ export function LandingView({
                 >
                   <div className="relative h-48 w-full bg-[#F1EDE4]">
                     {cover ? (
-                      <img src={`/api/media/${cover.objectKey}`} alt={cover.altText} className="h-full w-full object-cover" />
+                      <img src={`/api/media/${cover.objectKey}`} alt={cover.altText} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     ) : null}
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#184638] px-2.5 py-1 text-xs font-semibold text-white">
                       <Layers className="h-3 w-3" aria-hidden="true" />
@@ -249,7 +169,7 @@ export function LandingView({
                       href={`/listings/${listing.id}`}
                       className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#184638] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#12352A]"
                     >
-                      Inspect &amp; Draw Offer
+                      View listing
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -267,10 +187,10 @@ export function LandingView({
             <Lock className="mt-1 h-5 w-5 shrink-0 text-[#184638]" aria-hidden="true" />
             <div className="space-y-1">
               <h2 className="font-display text-lg font-bold text-[#184638]">
-                Privacy-First &amp; Aligned with Philippine Law
+                Privacy and legal information
               </h2>
               <p className="max-w-2xl text-sm text-[#4A5D56]">
-                Compliant with RA 10173 (Data Privacy Act of 2012), RA 8792, RA 7394, and RA 9646. Zero ad trackers, automatic photo GPS tag removal, and no saved device location.
+                Read how PlotPH handles your information, property photos, and verification documents.
               </p>
             </div>
           </div>

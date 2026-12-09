@@ -1,7 +1,7 @@
 export const BUSINESS_DETAILS = {
   platformName: "PlotPH",
   legalEntity: "PlotPH Land Marketplace (Philippines)",
-  address: "Metro Manila, National Capital Region, Philippines",
+  address: "Bacolod City, Negros Occidental, Philippines",
   supportEmail: "support@plotph.ph",
   privacyEmail: "privacy@plotph.ph",
   developerEmail: "romerojanssen09@gmail.com",

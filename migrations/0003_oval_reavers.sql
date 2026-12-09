@@ -1,0 +1,1 @@
+ALTER TABLE "listings" ADD COLUMN "sale_mode" text DEFAULT 'allow_portions' NOT NULL;

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/fraunces";
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+:root {
+  --brand-primary: #184638;
+  --brand-primary-hover: #12352a;
+  --brand-accent: #e9bb70;
+  --brand-accent-text: #855b10;
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1ede4;
+  --text-primary: #16221e;
+  --text-muted: #4a5d56;
+  --border-subtle: #dcd6c8;
+  --status-approved: #166534;
+  --status-pending: #92400e;
+  --status-rejected: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Fraunces Variable", "Fraunces", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #184638;
+}
+
+.no-focus-ring:focus,
+.no-focus-ring:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--brand-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}

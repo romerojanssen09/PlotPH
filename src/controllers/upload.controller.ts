@@ -1,6 +1,4 @@
 import "server-only";
-import crypto from "node:crypto";
-import sharp from "sharp";
 import { putWebpObject, putVerificationFileObject, getObjectBuffer } from "@/lib/storage";
 
 const ALLOWED_IMAGE_MIME = new Set([
@@ -33,7 +31,7 @@ export async function processAndUploadPhoto(input: {
 
   if (input.visibility === "verification" && ALLOWED_DOC_MIME[input.file.type]) {
     const ext = ALLOWED_DOC_MIME[input.file.type];
-    const objectKey = `listings/${input.ownerId}/verification/${crypto.randomUUID()}.${ext}`;
+    const objectKey = `listings/${input.ownerId}/verification/${globalThis.crypto.randomUUID()}.${ext}`;
     await putVerificationFileObject(objectKey, rawBuffer, input.file.type);
     return {
       objectKey,
@@ -50,19 +48,22 @@ export async function processAndUploadPhoto(input: {
     );
   }
 
-  // Convert to WebP, resize down to max 1600px, and strip EXIF/GPS metadata for privacy
-  const webpBuffer = await sharp(rawBuffer)
-    .rotate()
-    .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82 })
-    .toBuffer();
-
-  const objectKey = `listings/${input.ownerId}/${input.visibility}/${crypto.randomUUID()}.webp`;
-  await putWebpObject(objectKey, webpBuffer);
+  const ext =
+    input.file.type === "image/webp"
+      ? "webp"
+      : input.file.type === "image/png"
+      ? "png"
+      : "jpg";
+  const objectKey = `listings/${input.ownerId}/${input.visibility}/${globalThis.crypto.randomUUID()}.${ext}`;
+  if (ext === "webp") {
+    await putWebpObject(objectKey, rawBuffer);
+  } else {
+    await putVerificationFileObject(objectKey, rawBuffer, input.file.type);
+  }
 
   return {
     objectKey,
-    sizeBytes: webpBuffer.byteLength,
+    sizeBytes: rawBuffer.byteLength,
     isDocument: false,
   };
 }

@@ -3,7 +3,6 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
 
 function AuthForm() {
   const router = useRouter();
@@ -27,6 +26,7 @@ function AuthForm() {
 
     setBusy(true);
     try {
+      const { authClient } = await import("@/lib/auth-client");
       if (mode === "signin") {
         const res = await authClient.signIn.email({ email, password });
         if (res.error) {

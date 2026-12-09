@@ -15,7 +15,6 @@ import {
   FolderKanban,
   Settings,
 } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
 import { BUSINESS_DETAILS } from "@/lib/legal";
 import { saveCookieChoice, useCookieChoice } from "@/lib/cookie-preferences";
 
@@ -89,6 +88,7 @@ export function AppShell({
   }, [mobileMenuOpen]);
 
   async function handleSignOut() {
+    const { authClient } = await import("@/lib/auth-client");
     await authClient.signOut();
     setUser(null);
     router.push("/");

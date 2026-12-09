@@ -390,6 +390,32 @@ export function SellLandView({ initialListing }: { initialListing?: EditableList
     setDraftSeq((s) => s + 1);
   }
 
+  async function optimizePhotoToWebp(file: File): Promise<File> {
+    if (!file.type.startsWith("image/") || file.type === "image/webp") return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const maxDim = 1600;
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return file;
+      ctx.drawImage(bitmap, 0, 0, width, height);
+      bitmap.close();
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/webp", 0.82)
+      );
+      if (!blob) return file;
+      const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+      return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+    } catch {
+      return file;
+    }
+  }
+
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>, visibility: "public" | "verification") {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -397,7 +423,8 @@ export function SellLandView({ initialListing }: { initialListing?: EditableList
     setUploading(true);
     setError(null);
     try {
-      for (const file of Array.from(files)) {
+      for (const rawFile of Array.from(files)) {
+        const file = await optimizePhotoToWebp(rawFile);
         const fd = new FormData();
         fd.append("file", file);
         fd.append("visibility", visibility);

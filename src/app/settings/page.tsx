@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, KeyRound } from "lucide-react";
 import { SettingsShell } from "@/views/layout/SettingsShell";
-import { authClient } from "@/lib/auth-client";
 import { showToast } from "@/lib/alerts";
 
 export default function SettingsProfilePage() {
@@ -83,6 +82,7 @@ export default function SettingsProfilePage() {
 
     setChangingPassword(true);
     try {
+      const { authClient } = await import("@/lib/auth-client");
       const res = await authClient.changePassword({
         currentPassword,
         newPassword,

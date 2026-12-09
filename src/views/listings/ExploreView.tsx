@@ -31,9 +31,15 @@ export interface PublicListingSummary {
   }>;
 }
 
-export function ExploreView({ listings }: { listings: PublicListingSummary[] }) {
+export function ExploreView({
+  listings,
+  initialSearch,
+}: {
+  listings: PublicListingSummary[];
+  initialSearch: string;
+}) {
   const [unit, setUnit] = useState<"sqm" | "ha">("sqm");
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [panelOpen, setPanelOpen] = useState(true);
   const [sheetHeight, setSheetHeight] = useState<"half" | "full">("half");
   const [dragDeltaY, setDragDeltaY] = useState(0);
@@ -41,14 +47,12 @@ export function ExploreView({ listings }: { listings: PublicListingSummary[] }) 
   const didDragRef = useRef(false);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return listings;
-    return listings.filter(
-      (l) =>
-        l.title.toLowerCase().includes(q) ||
-        l.province.toLowerCase().includes(q) ||
-        l.cityMunicipality.toLowerCase().includes(q)
-    );
+    const terms = search.trim().toLowerCase().split(/[\s,]+/).filter(Boolean);
+    if (!terms.length) return listings;
+    return listings.filter((listing) => {
+      const location = [listing.title, listing.barangay, listing.cityMunicipality, listing.province].join(" ").toLowerCase();
+      return terms.every((term) => location.includes(term));
+    });
   }, [listings, search]);
 
   const allBlocksGeoJson = useMemo(() => {
@@ -188,7 +192,7 @@ export function ExploreView({ listings }: { listings: PublicListingSummary[] }) 
 
             <div className="flex items-center gap-2">
               <label htmlFor="search-land" className="sr-only">
-                Search by title, city, or province
+                Search by title, barangay, city, or province
               </label>
               <input
                 id="search-land"
